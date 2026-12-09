@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Sambandh logo">
+  <title>sambandh</title>
+  <!-- Two sites joined by one arc: a link earned between them, the sambandh. -->
+  <defs>
+    <linearGradient id="g" x1="0" y1="128" x2="128" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#82ddd5"/><stop offset="1" stop-color="#93c4ff"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="64" cy="64" r="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#93c4ff" stop-opacity=".22"/><stop offset="1" stop-color="#93c4ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="2" y="2" width="124" height="124" rx="30" fill="#16181d" stroke="#93c4ff" stroke-opacity=".28" stroke-width="2"/>
+  <rect x="2" y="2" width="124" height="124" rx="30" fill="url(#glow)"/>
+  <g fill="none" stroke="url(#g)" stroke-linecap="round">
+    <path d="M44 84 C 44 52, 60 44, 84 44" stroke-width="7"/>
+    <path d="M52 92 C 80 92, 88 72, 88 52" stroke-width="3" stroke-opacity=".6"/>
+  </g>
+  <circle cx="38" cy="90" r="13" fill="url(#g)"/>
+  <circle cx="90" cy="38" r="13" fill="url(#g)"/>
+  <circle cx="38" cy="90" r="5" fill="#16181d"/>
+  <circle cx="90" cy="38" r="5" fill="#16181d"/>
+</svg>
