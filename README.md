@@ -69,12 +69,15 @@
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="assets/h-writing-light.svg">
-  <img src="assets/h-writing.svg" width="100%" alt="Writing: Notes and books">
+  <img src="assets/h-writing.svg" width="100%" alt="Writing: Books and notes">
 </picture>
 
 <p align="center">
-  <a href="https://theyashsawarkar.dev/books/"><img src="assets/writing-book.svg" width="49%" alt="AWS, Understood: a 45-diagram book on how AWS fits together"></a>
-  <a href="https://blogs.theyashsawarkar.dev"><img src="assets/writing-blog.svg" width="49%" alt="The Blog: what I built, and what broke"></a>
+  <a href="https://theyashsawarkar.dev/books/"><img src="assets/writing-aws-understood.svg" width="49%" alt="AWS, Understood: a mental model of how AWS fits together, 45 diagrams. Finished."></a>
+  <a href="https://theyashsawarkar.dev/books/"><img src="assets/writing-kubernetes-hands-on.svg" width="49%" alt="Kubernetes, Hands-On: from a ten-minute lab to a real app in a cluster. In progress."></a>
+</p>
+<p align="center">
+  <a href="https://blogs.theyashsawarkar.dev"><img src="assets/writing-blog.svg" width="100%" alt="The blog: Things I built, and what broke. blogs.theyashsawarkar.dev"></a>
 </p>
 
 <br>

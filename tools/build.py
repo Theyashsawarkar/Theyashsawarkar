@@ -29,7 +29,7 @@ OUT = ROOT / "assets"
 INK, INK2, INK3, INK4 = "#f4f4f2", "rgba(244,244,242,.72)", "rgba(244,244,242,.50)", "rgba(244,244,242,.22)"
 GLASS, GLASS2 = "rgba(40,42,48,.42)", "rgba(58,60,68,.50)"
 RIM = "rgba(255,255,255,.09)"
-GREEN, BLUE, PEACH, TEAL = "#8ee2a6", "#93c4ff", "#f7b07d", "#82ddd5"
+GREEN, BLUE, PEACH, TEAL, YELLOW = "#8ee2a6", "#93c4ff", "#f7b07d", "#82ddd5", "#f3d47f"
 EASE = "cubic-bezier(.65,0,.35,1)"
 
 FACES = {  # key: (file, css family, weight, style)
@@ -403,24 +403,53 @@ def stack():
     c.save("stack.svg")
 
 
+BOOKS = [
+    ("aws-understood", "AWS,", "Understood.", "A MENTAL MODEL", ("Finished", GREEN),
+     "How the pieces fit together, in 45 diagrams, concept first."),
+    ("kubernetes-hands-on", "Kubernetes,", "Hands-On.", "A LAB BOOK", ("In Progress", YELLOW),
+     "From a ten-minute lab to a real app running in a cluster."),
+]
+
+
 def writing():
-    items = [("book", "AWS, Understood", "BOOK · 45 DIAGRAMS", "How AWS fits together, concept first.", "#4c5670", "#5b4a6e"),
-             ("blog", "The Blog", "BLOGS.THEYASHSAWARKAR.DEV", "What I built, and what broke.", "#3e5650", "#6a5446")]
-    for key, title, kicker, line, a, b in items:
-        W, H = 590, 220
-        c = Card(W, H, f"{title}: {line}", light=(0.9, 0.0), rx=36)
-        g = c.uid("art")
-        c.defs.append(f'<radialGradient id="{g}a" cx=".3" cy=".3" r=".8"><stop offset="0" stop-color="{a}"/><stop offset="1" stop-color="{a}" stop-opacity="0"/></radialGradient>'
-                      f'<radialGradient id="{g}b" cx=".75" cy=".8" r=".8"><stop offset="0" stop-color="{b}"/><stop offset="1" stop-color="{b}" stop-opacity="0"/></radialGradient>')
-        c.raw(f'<g class="in"><rect x="34" y="34" width="112" height="152" rx="20" fill="#16171b"/>'
-              f'<rect x="34" y="34" width="112" height="152" rx="20" fill="url(#{g}a)"/>'
-              f'<rect x="34" y="34" width="112" height="152" rx="20" fill="url(#{g}b)"/>'
-              f'<rect x="34.5" y="34.5" width="111" height="151" rx="19.5" fill="none" stroke="#fff" stroke-opacity=".14"/></g>')
-        c.text(176, 70, kicker, "mono", 12.5, INK3, spacing=".12em", delay=.08)
-        c.text(174, 118, title, "serif", 42, INK, delay=.12)
-        c.text(176, 152, line, "sans", 18, INK2, delay=.2)
-        c.raw(f'<g class="in" style="animation-delay:.3s">{icon("arrow", W - 54, 38, 20, INK3)}</g>')
+    for key, t1, t2, kicker, (state, colour), line in BOOKS:
+        W, H = 590, 330
+        c = Card(W, H, f"{t1} {t2} {line}", light=(0.9, 0.0), rx=36)
+        # the real cover, as a book standing on the card: rounded, a lit edge, a soft shadow
+        cw, ch, cx, cy = 172, 258, 34, 36
+        clip = c.uid("cov")
+        sh = c.uid("sh")
+        c.defs.append(f'<clipPath id="{clip}"><rect x="{cx}" y="{cy}" width="{cw}" height="{ch}" rx="12"/></clipPath>'
+                      f'<filter id="{sh}" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>')
+        img = base64.b64encode((ART / f"{key}-cover.jpg").read_bytes()).decode()
+        c.raw(f'<g class="in"><rect x="{cx + 8}" y="{cy + 18}" width="{cw - 16}" height="{ch - 10}" rx="12" fill="#000" opacity=".8" filter="url(#{sh})"/>'
+              f'<image x="{cx}" y="{cy}" width="{cw}" height="{ch}" clip-path="url(#{clip})" preserveAspectRatio="xMidYMid slice" href="data:image/jpeg;base64,{img}"/>'
+              f'<rect x="{cx + .5}" y="{cy + .5}" width="{cw - 1}" height="{ch - 1}" rx="11.5" fill="none" stroke="#fff" stroke-opacity=".16"/>'
+              f'<rect x="{cx + 5}" y="{cy + 1}" width="1.5" height="{ch - 2}" fill="#fff" opacity=".10"/></g>')
+        tx = cx + cw + 30
+        c.text(tx, 66, kicker, "mono", 12.5, INK3, spacing=".14em", delay=.08)
+        c.text(tx - 2, 116, t1, "serif", 44, INK, delay=.12)
+        c.text(tx - 2, 160, t2, "serif-i", 44, INK3, delay=.16)
+        for j, ln in enumerate(wrap(line, "sans", 16.5, W - tx - 34)):
+            c.text(tx, 198 + j * 24, ln, "sans", 16.5, INK2, delay=.22)
+        c.pill(tx, H - 70, state, face="sans-m", px=14, h=32, dot=colour, pad=13, delay=.3)
+        c.raw(f'<g class="in" style="animation-delay:.3s">{icon("arrow", W - 54, 34, 20, INK3)}</g>')
         c.save(f"writing-{key}.svg")
+
+    # the blog, in its own look: logo, its line, its address
+    W, H = 1200, 260
+    c = Card(W, H, "The blog: Things I built, and what broke. blogs.theyashsawarkar.dev", light=(0.85, 1.0))
+    c.raw(f'<g class="in">{logo("vanmaya", 56, 54, 56, "vm")}</g>')
+    c.text(128, 80, "BLOG", "mono", 13, INK3, spacing=".14em", delay=.05)
+    c.text(128, 106, "Engineering notes", "sans-m", 17, INK2, delay=.05)
+    c.runs(56, 196, [("Things I built, ", "serif", INK), ("and what broke.", "serif-i", INK3)], 64, delay=.12)
+    site = "blogs.theyashsawarkar.dev"
+    aw = 20 + 18 + 10 + width(site, "mono", 15) + 12 + 16 + 18
+    x = W - 56 - aw
+    c.raw(f'<rect class="in" style="animation-delay:.3s" x="{x:.1f}" y="164" width="{aw:.1f}" height="44" rx="22" fill="{INK}"/>')
+    c.raw(f'<g class="in" style="animation-delay:.3s">{icon("pen", x + 18, 177, 18, "#000")}{icon("arrow", x + aw - 34, 177, 18, "#000")}</g>')
+    c.text(x + 46, 191.5, site, "mono", 15, "#000", delay=.3)
+    c.save("writing-blog.svg")
 
 
 def hello():
@@ -443,7 +472,7 @@ if __name__ == "__main__":
     section("h-products", "Products", "Things I ", "build and run")
     section("h-tools", "Tools for AI Agents", "Agents that ", "ask first")
     section("h-stack", "Stack", "What I ", "work with")
-    section("h-writing", "Writing", "Notes and ", "books")
+    section("h-writing", "Writing", "Books and ", "notes")
     about()
     products()
     tools()
