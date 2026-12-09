@@ -1,26 +1,27 @@
 {
   "_comment": "Everything on github.com/Theyashsawarkar besides the README. Apply with tools/apply-profile.sh (--check to compare). Pins have no API: set them by hand to match 'pins' (Customize your pins on the profile page); --check reports any mismatch.",
   "user": {
-    "bio": "Full-stack MERN developer 🚀 · DevOps & cloud 🐳 · exploring GenAI 🤖",
-    "company": "Nimap Infotech",
-    "location": "Maharashtra, India",
-    "blog": "https://yash-sawarkar-portfolio.vercel.app",
+    "bio": "Full Stack Engineer · MERN, Next.js, React Native, GenAI · Building Vayu, an Open-Source Linux Desktop where AI Agents ask before they act.",
+    "company": "Nimap Infotech LLP",
+    "location": "Mumbai, India",
+    "blog": "https://theyashsawarkar.dev",
     "twitter_username": "theyashsawarkar",
-    "hireable": true
+    "hireable": null,
+    "name": "Yash Sawarkar"
   },
   "social_accounts": [
     "https://www.linkedin.com/in/theyashsawarkar/",
     "https://www.instagram.com/theyashsawarkar/",
-    "https://www.naukri.com/code360/profile/Theyashsawarkar",
-    "https://twitter.com/theyashsawarkar"
+    "https://blogs.theyashsawarkar.dev",
+    "https://x.com/theyashsawarkar"
   ],
   "pins": [
-    "highwayman",
-    "True-Feedback",
-    "VideoTube-FrontEnd",
-    "Backend-Starter",
-    "Dsa-Simplified",
-    "vayu"
+    "vayu",
+    "sarathi",
+    "sutradhar",
+    "ekatva",
+    "narada",
+    "dvarapala"
   ],
   "_comment_social": "The twitter.com entry is added by GitHub itself when twitter_username is set; keep it listed or apply would remove it."
 }
